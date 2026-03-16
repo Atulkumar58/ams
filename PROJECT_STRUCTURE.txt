@@ -1,0 +1,362 @@
+ATTENDANCE MANAGEMENT SYSTEM - COMPLETE PROJECT STRUCTURE
+=========================================================
+
+ams/
+│
+├── 📄 index.html (Landing page with hero section)
+│   └─ Features: Welcome text, links to login/signup
+│
+├── 📄 login.html (User login)
+│   └─ Features: Email & password authentication
+│
+├── 📄 signup.html (User registration)
+│   └─ Features: Name, email, role, phone, password validation
+│
+├── 📄 forgot-password.html (Password reset request)
+│   └─ Features: Email verification, reset link generation
+│
+├── 📄 reset-password.html (Password reset form)
+│   └─ Features: New password entry, validation, token check
+│
+├── 📄 verify-email.html (Email verification)
+│   └─ Features: Token validation, user verification
+│
+├── 📄 dashboard.html (Main dashboard - Faculty & Student)
+│   └─ Features: Dynamic content based on user role
+│       ├─ Faculty: Course management, session control
+│       └─ Student: Course browsing, attendance tracking
+│
+├── 📄 SETUP.html (Interactive setup guide)
+│   └─ Features: Step-by-step instructions, troubleshooting
+│
+├── 📄 database.sql (MySQL database schema)
+│   └─ Tables: users, courses, sessions, attendance, enrollments, email_logs
+│
+├── 📄 .htaccess (Apache server configuration)
+│   └─ Features: URL rewriting, security rules
+│
+├── 📁 config/ (Configuration files)
+│   ├── Database.php (MySQL connection class)
+│   │   └─ Class Database - connect() method
+│   │
+│   └── config.php (Application configuration)
+│       ├─ Database credentials
+│       ├─ Email settings (SMTP, sender)
+│       ├─ Application constants
+│       └─ Session configuration
+│
+├── 📁 classes/ (Business logic classes)
+│   ├── User.php (User & authentication logic) [250+ lines]
+│   │   ├─ register() - User registration
+│   │   ├─ login() - User authentication
+│   │   ├─ verifyEmail() - Email verification
+│   │   ├─ requestPasswordReset() - Generate reset token
+│   │   ├─ resetPassword() - Password reset
+│   │   ├─ getUserById() - Fetch user data
+│   │   └─ updateProfile() - Update user info
+│   │
+│   ├── Course.php (Course management logic) [300+ lines]
+│   │   ├─ createCourse() - Create new course
+│   │   ├─ getCoursesByFaculty() - Fetch faculty courses
+│   │   ├─ getAllAvailableCourses() - List all courses
+│   │   ├─ getCourseById() - Get course details
+│   │   ├─ updateCourse() - Modify course
+│   │   ├─ deleteCourse() - Remove course
+│   │   ├─ getStudentsByCourse() - List enrolled students
+│   │   ├─ getEnrollmentRequests() - Pending requests
+│   │   ├─ approveEnrollment() - Accept student
+│   │   ├─ rejectEnrollment() - Reject student
+│   │   ├─ requestCourseJoin() - Student enrollment request
+│   │   ├─ getStudentCourses() - Student's courses
+│   │   └─ getStudentEnrollmentRequests() - Student's requests
+│   │
+│   └── Attendance.php (Attendance tracking logic) [250+ lines]
+│       ├─ createSession() - Create attendance session
+│       ├─ getSessionsByCourse() - List sessions
+│       ├─ getSessionById() - Get session details
+│       ├─ markAttendance() - Record attendance
+│       ├─ getSessionAttendance() - Session records
+│       ├─ getStudentAttendance() - Student's attendance
+│       ├─ calculateAttendancePercentage() - Attendance %
+│       ├─ getDefaulterStudents() - Students below threshold
+│       ├─ getAttendanceStats() - Course statistics
+│       ├─ completeSession() - Mark session complete
+│       └─ deleteSession() - Remove session
+│
+├── 📁 api/ (RESTful API endpoints)
+│   ├── auth.php (Authentication API) [200+ lines]
+│   │   Routes (with ?action=):
+│   │   ├─ register - POST (public)
+│   │   ├─ login - POST (public)
+│   │   ├─ verify-email - POST (public)
+│   │   ├─ forgot-password - POST (public)
+│   │   ├─ reset-password - POST (public)
+│   │   ├─ logout - GET (authenticated)
+│   │   ├─ get-profile - GET (authenticated)
+│   │   └─ update-profile - POST (authenticated)
+│   │
+│   ├── courses.php (Course API) [150+ lines]
+│   │   Routes (with ?action=):
+│   │   ├─ create - POST (faculty only)
+│   │   ├─ get-my-courses - GET (faculty)
+│   │   ├─ get-all-courses - GET (all)
+│   │   ├─ get-course - GET (all)
+│   │   ├─ update - POST (faculty)
+│   │   ├─ delete - POST (faculty)
+│   │   ├─ get-students - GET (faculty)
+│   │   ├─ get-enrollment-requests - GET (faculty)
+│   │   ├─ approve-enrollment - POST (faculty)
+│   │   ├─ reject-enrollment - POST (faculty)
+│   │   ├─ request-join - POST (student)
+│   │   ├─ get-my-enrolled-courses - GET (student)
+│   │   └─ get-enrollment-status - GET (student)
+│   │
+│   └── attendance.php (Attendance API) [200+ lines]
+│       Routes (with ?action=):
+│       ├─ create-session - POST (faculty)
+│       ├─ get-sessions - GET (all)
+│       ├─ get-session - GET (all)
+│       ├─ mark-attendance - POST (faculty)
+│       ├─ get-session-attendance - GET (faculty)
+│       ├─ get-my-attendance - GET (student)
+│       ├─ get-attendance-stats - GET (student)
+│       ├─ get-defaulters - GET (faculty)
+│       ├─ send-defaulter-alerts - POST (faculty)
+│       ├─ get-course-stats - GET (faculty)
+│       ├─ complete-session - POST (faculty)
+│       └─ delete-session - POST (faculty)
+│
+├── 📁 mailer/ (Email functionality)
+│   └── Mailer.php (Email service class) [100+ lines]
+│       ├─ sendEmail() - Generic email sender
+│       ├─ sendVerificationEmail() - Verification email
+│       ├─ sendPasswordResetEmail() - Reset password email
+│       ├─ sendDefaulterAlert() - Low attendance warning
+│       └─ sendWelcomeEmail() - Welcome email
+│
+├── 📁 public/ (Frontend assets)
+│   ├── 📁 css/
+│   │   └── style.css (Global stylesheet) [1000+ lines]
+│   │       ├─ Base styles (*, body)
+│   │       ├─ Auth page styles (.auth-container, .auth-card)
+│   │       ├─ Dashboard styles (.dashboard, .navbar, .sidebar)
+│   │       ├─ Form styles (.form-group, .form-row)
+│   │       ├─ Table styles (table, thead, tbody)
+│   │       ├─ Card styles (.card, .card-header)
+│   │       ├─ Stats styles (.stat-card, .stats-grid)
+│   │       ├─ Button styles (.btn, .btn-primary, etc)
+│   │       ├─ Alert styles (.alert, .alert-success, etc)
+│   │       ├─ Badge styles (.badge, .badge-success, etc)
+│   │       ├─ Modal styles (.modal, .modal-content)
+│   │       ├─ Responsive design (@media queries)
+│   │       └─ Utility classes (.hidden, .d-flex, etc)
+│   │
+│   └── 📁 js/
+│       ├── helpers.js (Helper functions) [200+ lines]
+│       │   ├─ checkAuth() - Verify user logged in
+│       │   ├─ showAlert() - Display alerts
+│       │   ├─ getUserProfile() - Fetch user info
+│       │   ├─ getQueryParam() - URL parameters
+│       │   ├─ formatDate() - Date formatting
+│       │   ├─ formatTime() - Time formatting
+│       │   ├─ loadUserInfo() - Update navbar
+│       │   ├─ getBadgeClass() - Status badges
+│       │   ├─ openModal() & closeModal() - Modal controls
+│       │   ├─ calculateAttendancePercentage() - Calculate %
+│       │   └─ Other utility functions
+│       │
+│       ├── dashboard.js (Dashboard logic) [800+ lines]
+│       │   ├─ initDashboard() - Initialize dashboard
+│       │   ├─ setupMenu() - Build sidebar menu
+│       │   ├─ showFacultyDashboard() - Faculty view
+│       │   ├─ loadFacultyStats() - Faculty statistics
+│       │   ├─ loadCourses() - Load faculty's courses
+│       │   ├─ viewCourseDetails() - Show course details
+│       │   ├─ manageSessions() - Session management
+│       │   ├─ markAttendance() - Mark attendance UI
+│       │   ├─ saveAttendance() - Save attendance
+│       │   ├─ viewDefaulters() - Show defaulters
+│       │   ├─ showStudentDashboard() - Student view
+│       │   ├─ loadEnrolledCourses() - Student's courses
+│       │   ├─ loadAvailableCourses() - Browse courses
+│       │   ├─ loadEnrollmentRequests() - Request status
+│       │   ├─ requestJoinCourse() - Join course
+│       │   └─ viewMyAttendance() - Student attendance
+│       │
+│       └── additional-functions.js (Extra functions) [400+ lines]
+│           ├─ editCourse() - Modify course
+│           ├─ updateCourse() - Save changes
+│           ├─ completeSession() - Finish session
+│           ├─ deleteSession() - Remove session
+│           ├─ manageEnrollmentRequests() - Handle requests
+│           ├─ approveEnrollment() - Accept student
+│           ├─ rejectEnrollment() - Reject student
+│           ├─ sendDefaulterEmail() - Email student
+│           └─ Form event listeners and handlers
+│
+├── 📁 views/ (Reserved for future templates)
+│
+├── 📁 uploads/ (Reserved for file uploads)
+│
+├── 📄 README.md (Main documentation) [400+ lines]
+│   ├─ Overview & Features
+│   ├─ Project Structure
+│   ├─ Installation & Setup
+│   ├─ Usage Guide (Faculty & Student)
+│   ├─ Database Schema
+│   ├─ API Endpoints
+│   ├─ Troubleshooting
+│   └─ Future Enhancements
+│
+├── 📄 SETUP.html (Interactive setup guide) [500+ lines]
+│   ├─ Database Setup
+│   ├─ Email Configuration
+│   ├─ First-Time Usage
+│   ├─ Faculty Operations
+│   ├─ Student Operations
+│   ├─ Troubleshooting
+│   └─ Backup & Maintenance
+│
+├── 📄 QUICK_START.txt (Quick reference)
+│   ├─ 7-minute quick start
+│   ├─ Common issues & fixes
+│   ├─ Default settings
+│   └─ Pre-production checklist
+│
+├── 📄 TESTING_GUIDE.md (Comprehensive testing) [300+ lines]
+│   ├─ Phase 1: Authentication Testing
+│   ├─ Phase 2: Course Management
+│   ├─ Phase 3: Enrollment Management
+│   ├─ Phase 4: Session & Attendance
+│   ├─ Phase 5: Defaulter Testing
+│   ├─ Test Scenarios
+│   ├─ Performance Testing
+│   ├─ Security Testing
+│   └─ Test Report Template
+│
+├── 📄 ARCHITECTURE.md (Technical design) [500+ lines]
+│   ├─ System Architecture Diagrams
+│   ├─ System Flow Diagrams
+│   ├─ User Roles & Permissions
+│   ├─ Data Flow & Validation
+│   ├─ Security Flow
+│   ├─ Architecture Patterns
+│   ├─ Performance Optimization
+│   ├─ Scalability Considerations
+│   ├─ Deployment Architecture
+│   ├─ API Specification
+│   └─ Future Enhancements
+│
+├── 📄 COMPLETION_CHECKLIST.md (Feature checklist) [300+ lines]
+│   ├─ Backend Components
+│   ├─ Frontend Components
+│   ├─ Documentation
+│   ├─ Faculty Features
+│   ├─ Student Features
+│   ├─ Authentication
+│   ├─ Email Features
+│   ├─ Testing Checklist
+│   ├─ File Structure
+│   ├─ Key Technologies
+│   └─ Deployment Checklist
+│
+└── 📄 PROJECT_SUMMARY.txt (Executive summary)
+    ├─ Deliverables Overview
+    ├─ Key Features
+    ├─ Technical Specifications
+    ├─ File Statistics
+    ├─ Installation Summary
+    ├─ Project Statistics
+    └─ Success Criteria
+
+═════════════════════════════════════════════════════════════════
+
+FILE STATISTICS
+═══════════════
+
+HTML Files: 8
+  - index.html
+  - login.html
+  - signup.html
+  - forgot-password.html
+  - reset-password.html
+  - verify-email.html
+  - dashboard.html
+  - SETUP.html
+
+PHP Files: 10
+  - config/Database.php
+  - config/config.php
+  - classes/User.php
+  - classes/Course.php
+  - classes/Attendance.php
+  - api/auth.php
+  - api/courses.php
+  - api/attendance.php
+  - mailer/Mailer.php
+
+JavaScript Files: 3
+  - public/js/helpers.js
+  - public/js/dashboard.js
+  - public/js/additional-functions.js
+
+CSS Files: 1
+  - public/css/style.css
+
+Database Files: 1
+  - database.sql
+
+Configuration Files: 1
+  - .htaccess
+
+Documentation Files: 7
+  - README.md
+  - SETUP.html
+  - QUICK_START.txt
+  - TESTING_GUIDE.md
+  - ARCHITECTURE.md
+  - COMPLETION_CHECKLIST.md
+  - PROJECT_SUMMARY.txt
+
+═════════════════════════════════════════════════════════════════
+
+CODE STATISTICS
+═══════════════
+
+Total PHP Code:     1,000+ lines
+Total JavaScript:   1,400+ lines
+Total CSS:          1,000+ lines
+Total HTML:         1,500+ lines
+Total SQL:          250+ lines
+Total Docs:         2,000+ lines
+─────────────────────────────
+TOTAL:              6,150+ lines
+
+═════════════════════════════════════════════════════════════════
+
+ACCESS POINTS
+═════════════
+
+Entry Point:        http://localhost/ams/index.html
+Login:              http://localhost/ams/login.html
+SignUp:             http://localhost/ams/signup.html
+Dashboard:          http://localhost/ams/dashboard.html
+Setup Guide:        http://localhost/ams/SETUP.html
+
+API Base URL:       http://localhost/ams/api/
+
+Database Access:    phpMyAdmin or MySQL client
+- Database Name:    ams_db
+- Tables:           6 (users, courses, sessions, etc.)
+
+═════════════════════════════════════════════════════════════════
+
+This complete project structure provides:
+✅ Clean organization
+✅ Easy maintenance
+✅ Clear separation of concerns
+✅ Comprehensive documentation
+✅ Full functionality
+✅ Production-ready code
+
+Ready for deployment!

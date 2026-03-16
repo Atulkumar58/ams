@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Attendance Management System</title>
+    <link rel="stylesheet" href="public/css/style.css">
+</head>
+<body class="dashboard">
+    <div class="container">
+        <div class="navbar">
+            <h2>📚 Attendance Management System</h2>
+            <div class="navbar-right">
+                <div class="user-info">
+                    <p class="name" id="user-name">User</p>
+                    <p id="user-role">Role</p>
+                </div>
+                <button class="btn btn-secondary btn-small" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 250px 1fr; gap: 20px;">
+            <aside class="sidebar">
+                <h3>Menu</h3>
+                <ul class="sidebar-nav" id="sidebarMenu">
+                    <!-- Dynamic menu based on role -->
+                </ul>
+            </aside>
+
+            <main class="main-content" id="content">
+                <!-- Dynamic content based on selected menu -->
+            </main>
+        </div>
+    </div>
+
+    <!-- Templates for Faculty -->
+    <template id="facultyDashboard">
+        <div>
+            <div class="header">
+                <h1>Faculty Dashboard</h1>
+            </div>
+
+            <!-- Attendance Info Box -->
+            <div style="background: #e8f4f8; border-left: 4px solid #3498db; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+                <h3 style="color: #2c3e50; margin-top: 0;">📋 Attendance Management</h3>
+                <p style="margin-bottom: 10px;">Two ways to mark student attendance:</p>
+                <ol style="margin: 10px 0; padding-left: 20px;">
+                    <li><strong>📋 Bulk Mark:</strong> View all students in a table and mark attendance quickly</li>
+                    <li><strong>👤 One-by-One:</strong> Mark each student individually with detailed form (NEW!)</li>
+                </ol>
+                <p style="margin-bottom: 10px; font-size: 13px;">To use either mode:</p>
+                <ol style="margin: 0; padding-left: 20px; font-size: 13px;">
+                    <li>Go to <strong>"My Courses"</strong> → Select course → <strong>"Manage Sessions"</strong></li>
+                    <li>Click <strong>"📋 Bulk Mark"</strong> or <strong>"👤 One by One"</strong> button</li>
+                    <li>Select student status and add remarks if needed</li>
+                    <li>Save attendance records</li>
+                </ol>
+                <p style="margin-bottom: 0; font-size: 12px; color: #7f8c8d; margin-top: 10px;">
+                    📖 <a href="faculty-attendance-guide.html" target="_blank" style="color: #3498db; text-decoration: none;">View detailed guide</a> | 
+                    ⚠️ Use "Defaulters" tab to monitor low attendance students
+                </p>
+            </div>
+
+            <!-- Quick Mark Attendance Button -->
+            <div style="margin-bottom: 20px;">
+                <button class="btn btn-success" style="padding: 12px 20px; font-size: 16px; width: 100%;" onclick="quickMarkAttendance()">
+                    ⚡ Quick Mark Attendance
+                </button>
+            </div>
+
+            <div class="stats-grid" id="statsContainer">
+                <!-- Stats will be loaded here -->
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>My Courses</h3>
+                    <button class="btn btn-info btn-small" onclick="openModal('createCourseModal')">+ New Course</button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="coursesTable">
+                            <thead>
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Course Name</th>
+                                    <th>Credits</th>
+                                    <th>Threshold</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="coursesTableBody">
+                                <!-- Courses will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Templates for Students -->
+    <template id="studentDashboard">
+        <div>
+            <div class="header">
+                <h1>Student Dashboard</h1>
+            </div>
+
+            <div id="tabButtons" style="margin-bottom: 20px; display: flex; gap: 10px;">
+                <button class="btn btn-info btn-small" onclick="showStudentSection('enrolled')">My Courses</button>
+                <button class="btn btn-info btn-small" onclick="showStudentSection('available')">Browse Courses</button>
+                <button class="btn btn-info btn-small" onclick="showStudentSection('requests')">My Requests</button>
+            </div>
+
+            <div id="enrolledCoursesSection">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>My Enrolled Courses</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="enrolledCoursesTable">
+                                <thead>
+                                    <tr>
+                                        <th>Course Code</th>
+                                        <th>Course Name</th>
+                                        <th>Faculty</th>
+                                        <th>Credits</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="enrolledCoursesTableBody">
+                                    <!-- Enrolled courses will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="availableCoursesSection" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Available Courses</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="availableCoursesTable">
+                                <thead>
+                                    <tr>
+                                        <th>Course Code</th>
+                                        <th>Course Name</th>
+                                        <th>Faculty</th>
+                                        <th>Credits</th>
+                                        <th>Threshold</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="availableCoursesTableBody">
+                                    <!-- Available courses will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="requestsSection" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>My Course Requests</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="requestsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Course Name</th>
+                                        <th>Status</th>
+                                        <th>Date Requested</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="requestsTableBody">
+                                    <!-- Requests will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Create Course Modal -->
+    <div id="createCourseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Course</h2>
+                <button class="modal-close" onclick="closeModal('createCourseModal')">&times;</button>
+            </div>
+            <form id="createCourseForm">
+                <div class="form-group">
+                    <label for="courseCode">Course Code</label>
+                    <input type="text" id="courseCode" required>
+                </div>
+                <div class="form-group">
+                    <label for="courseName">Course Name</label>
+                    <input type="text" id="courseName" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="credits">Credits</label>
+                        <input type="number" id="credits" value="3" min="1" max="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="maxStudents">Max Students</label>
+                        <input type="number" id="maxStudents" value="50" min="10">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="threshold">Attendance Threshold (%)</label>
+                    <input type="number" id="threshold" value="75" min="0" max="100">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-small" onclick="closeModal('createCourseModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary btn-small">Create Course</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Course Details Modal -->
+    <div id="courseDetailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="courseTitle">Course Details</h2>
+                <button class="modal-close" onclick="closeModal('courseDetailsModal')">&times;</button>
+            </div>
+            <div id="courseDetailsContent">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Session Modal -->
+    <div id="createSessionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Session</h2>
+                <button class="modal-close" onclick="closeModal('createSessionModal')">&times;</button>
+            </div>
+            <form id="createSessionForm">
+                <div class="form-group">
+                    <label for="sessionDate">Date</label>
+                    <input type="date" id="sessionDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="sessionTime">Time</label>
+                    <input type="time" id="sessionTime" required>
+                </div>
+                <div class="form-group">
+                    <label for="sessionDescription">Description</label>
+                    <textarea id="sessionDescription" rows="2"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-small" onclick="closeModal('createSessionModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary btn-small">Create Session</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="public/js/helpers.js"></script>
+    <script src="public/js/dashboard.js"></script>
+    <script src="public/js/additional-functions.js"></script>
+</body>
+</html>

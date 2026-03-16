@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Email - Attendance Management System</title>
+    <link rel="stylesheet" href="public/css/style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <h1>Verify Your Email</h1>
+            <p>Verifying your email address...</p>
+
+            <div id="alert"></div>
+        </div>
+    </div>
+
+    <script src="public/js/helpers.js"></script>
+    <script>
+        async function verifyEmail() {
+            const email = getQueryParam('email');
+            const token = getQueryParam('token');
+
+            // Display debug info
+            console.log('Email:', email);
+            console.log('Token:', token);
+            console.log('Token length:', token ? token.length : 'none');
+
+            if (!email || !token) {
+                showAlert('Invalid verification link. Email or token missing.', 'danger');
+                console.error('Missing email or token');
+                return;
+            }
+
+            try {
+                const response = await fetch(API_URL + 'auth.php?action=verify-email', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, token })
+                });
+
+                const data = await response.json();
+                console.log('Verification response:', data);
+
+                if (data.success) {
+                    showAlert('Email verified successfully! Redirecting to login...', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 2000);
+                } else {
+                    showAlert('Verification failed: ' + (data.message || 'Unknown error'), 'danger');
+                    
+                    // Show debug button
+                    const alertDiv = document.getElementById('alert');
+                    const debugBtn = document.createElement('button');
+                    debugBtn.textContent = 'Debug Token';
+                    debugBtn.style.marginTop = '10px';
+                    debugBtn.style.padding = '10px 20px';
+                    debugBtn.style.backgroundColor = '#e74c3c';
+                    debugBtn.style.color = 'white';
+                    debugBtn.style.border = 'none';
+                    debugBtn.style.borderRadius = '3px';
+                    debugBtn.style.cursor = 'pointer';
+                    debugBtn.onclick = () => debugToken(email, token);
+                    alertDiv.appendChild(debugBtn);
+                }
+            } catch (error) {
+                console.error('Verification error:', error);
+                showAlert('Verification failed. Please try again.', 'danger');
+            }
+        }
+
+        async function debugToken(email, token) {
+            try {
+                const response = await fetch(API_URL + 'debug.php?debug_key=debug123&action=test-verify&email=' + encodeURIComponent(email) + '&token=' + encodeURIComponent(token));
+                const data = await response.json();
+                console.log('Debug info:', data);
+                alert(JSON.stringify(data, null, 2));
+            } catch (error) {
+                console.error('Debug error:', error);
+                alert('Debug failed: ' + error.message);
+            }
+        }
+
+        verifyEmail();
+    </script>
+</body>
+</html>

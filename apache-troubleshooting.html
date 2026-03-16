@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AMS - Apache Troubleshooting Guide</title>
+    <style>
+        body { font-family: Arial; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 20px; border-radius: 5px; }
+        h1 { color: #2c3e50; }
+        .step { margin: 20px 0; padding: 15px; background: #ecf0f1; border-left: 4px solid #3498db; }
+        .step h3 { margin-top: 0; color: #2c3e50; }
+        .code { background: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 3px; font-family: 'Courier New'; overflow-x: auto; }
+        .success { color: #27ae60; font-weight: bold; }
+        .error { color: #e74c3c; font-weight: bold; }
+        .warning { color: #f39c12; font-weight: bold; }
+        button { background: #3498db; color: white; padding: 10px 20px; border: none; border-radius: 3px; cursor: pointer; font-size: 14px; }
+        button:hover { background: #2980b9; }
+        .test-result { margin: 10px 0; padding: 10px; background: white; border: 1px solid #ddd; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 AMS Apache Server Troubleshooting</h1>
+        
+        <div class="step">
+            <h3>STEP 1: Verify Apache is Running</h3>
+            <p>Open Command Prompt and run:</p>
+            <div class="code">netstat -ano | findstr :80</div>
+            <p><span class="warning">If nothing appears:</span> Apache is NOT running</p>
+            <p><span class="warning">How to start Apache:</span></p>
+            <ol>
+                <li>Open XAMPP Control Panel</li>
+                <li>Click "Start" next to Apache</li>
+                <li>Wait for it to show "Running" in green</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h3>STEP 2: Test Apache is Working</h3>
+            <p>Open your browser and visit:</p>
+            <div class="code">http://localhost/</div>
+            <p><span class="success">Expected:</span> XAMPP welcome page should appear</p>
+            <p><span class="error">If error:</span> Apache is not working properly</p>
+        </div>
+
+        <div class="step">
+            <h3>STEP 3: Test AMS Files Location</h3>
+            <p>Your files should be in:</p>
+            <div class="code">c:\xampp\htdocs\ams\</div>
+            <p><span class="warning">Verify these files exist:</span></p>
+            <ul>
+                <li>index.html</li>
+                <li>login.html</li>
+                <li>signup.html</li>
+                <li>dashboard.html</li>
+                <li>database.sql</li>
+                <li>.htaccess</li>
+            </ul>
+            <p>If any are missing, the files may not have been created properly.</p>
+        </div>
+
+        <div class="step">
+            <h3>STEP 4: Test AMS in Browser</h3>
+            <p>Try these URLs:</p>
+            <div class="code">
+http://localhost/ams/<br>
+http://localhost/ams/index.html<br>
+http://localhost/ams/login.html<br>
+http://localhost/ams/signup.html
+            </div>
+            <p><span class="success">Expected:</span> HTML pages should load with styling</p>
+            <p><span class="error">If blank page or error:</span> See troubleshooting below</p>
+        </div>
+
+        <div class="step">
+            <h3>STEP 5: Run Setup Test</h3>
+            <p>Visit this page in your browser:</p>
+            <div class="code">http://localhost/ams/setup-test.php</div>
+            <p>This will show you what's working and what's not.</p>
+        </div>
+
+        <hr>
+
+        <h2>🐛 Common Issues & Solutions</h2>
+
+        <div class="step">
+            <h3>❌ "404 Not Found" Error</h3>
+            <p><span class="warning">Problem:</span> Files not found or wrong folder location</p>
+            <p><span class="success">Solution:</span></p>
+            <ol>
+                <li>Check files are in: <code>c:\xampp\htdocs\ams\</code></li>
+                <li>Restart Apache (stop and start in XAMPP panel)</li>
+                <li>Clear browser cache (Ctrl+Shift+Delete)</li>
+                <li>Try incognito/private mode</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h3>❌ Blank White Page</h3>
+            <p><span class="warning">Problem:</span> HTML loads but no styling or content</p>
+            <p><span class="success">Solution:</span></p>
+            <ol>
+                <li>Check CSS file exists: <code>public/css/style.css</code></li>
+                <li>Check browser console for 404 errors (F12 → Console)</li>
+                <li>Verify .htaccess is not blocking CSS/JS</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h3>❌ "Forbidden" or "Access Denied"</h3>
+            <p><span class="warning">Problem:</span> .htaccess blocking access</p>
+            <p><span class="success">Solution:</span></p>
+            <ol>
+                <li>Check .htaccess syntax (should be fixed now)</li>
+                <li>Temporarily rename .htaccess to .htaccess.bak to test</li>
+                <li>If pages work without it, .htaccess has an issue</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h3>❌ "Module not found" or Rewrite errors</h3>
+            <p><span class="warning">Problem:</span> mod_rewrite not enabled</p>
+            <p><span class="success">Solution:</span></p>
+            <ol>
+                <li>Open <code>c:\xampp\apache\conf\httpd.conf</code></li>
+                <li>Find line: <code>#LoadModule rewrite_module modules/mod_rewrite.so</code></li>
+                <li>Remove the # at the beginning (uncomment)</li>
+                <li>restart Apache</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h3>❌ PHP Files Show Source Code</h3>
+            <p><span class="warning">Problem:</span> PHP not enabled or configured</p>
+            <p><span class="success">Solution:</span></p>
+            <ol>
+                <li>Ensure you're accessing <code>.php</code> files (not .html for PHP)</li>
+                <li>Check XAMPP has PHP enabled</li>
+                <li>Verify Apache loads PHP module</li>
+            </ol>
+        </div>
+
+        <hr>
+
+        <h2>✅ Quick Checklist</h2>
+        <div id="checklist" style="background: #ecf0f1; padding: 15px; border-radius: 3px;">
+            <button onclick="runChecks()">Run Diagnostic Check</button>
+            <div id="results"></div>
+        </div>
+
+    </div>
+
+    <script>
+        function runChecks() {
+            const results = document.getElementById('results');
+            results.innerHTML = '<p>Running diagnostics...</p>';
+            
+            const checks = [
+                { name: 'Page loads', test: () => true },
+                { name: 'JavaScript enabled', test: () => typeof JSON !== 'undefined' },
+                { name: 'Fetch API available', test: () => typeof fetch !== 'undefined' },
+            ];
+
+            let html = '<h3>Diagnostics Results:</h3>';
+            checks.forEach(check => {
+                const passed = check.test();
+                const icon = passed ? '✓' : '✗';
+                const color = passed ? '#27ae60' : '#e74c3c';
+                html += `<div class="test-result"><span style="color: ${color}; font-weight: bold; font-size: 18px;">${icon}</span> ${check.name}</div>`;
+            });
+
+            html += '<p style="margin-top: 15px; color: #7f8c8d;">If all checks pass, try visiting:<br>';
+            html += '<code style="background: #f5f5f5; padding: 5px;">http://localhost/ams/index.html</code></p>';
+            
+            results.innerHTML = html;
+        }
+
+        // Auto-run when page loads
+        window.addEventListener('load', () => {
+            const results = document.getElementById('results');
+            results.innerHTML = '<p><span class="success">✓ Server is responding</span></p>';
+        });
+    </script>
+</body>
+</html>

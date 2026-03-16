@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Sessions Debug</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        button { padding: 10px; margin: 5px; }
+        div { margin: 20px 0; }
+        pre { background: #f0f0f0; padding: 10px; border-radius: 4px; max-height: 400px; overflow-y: auto; }
+        .success { color: green; }
+        .error { color: red; }
+        .warning { color: orange; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Manage Sessions Debug Tool</h1>
+    
+    <div>
+        <h2>Step 1: Test Diagnostic Endpoint</h2>
+        <button onclick="testDiagnostic()">Test System Diagnostic</button>
+        <div id="diagnostic-output"></div>
+    </div>
+
+    <div>
+        <h2>Step 2: Test API Connection</h2>
+        <button onclick="testAPI()">Test Profile API</button>
+        <div id="api-output"></div>
+    </div>
+
+    <div>
+        <h2>Step 3: Test Manage Sessions</h2>
+        <button onclick="testManagedSessions(1)">Test Manage Sessions (Course ID 1)</button>
+        <div id="sessions-output"></div>
+    </div>
+
+    <div>
+        <h2>Step 4: Check JavaScript Functions</h2>
+        <button onclick="testFunctions()">Check Functions Exist</button>
+        <div id="functions-output"></div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost/ams/api/';
+
+        function testDiagnostic() {
+            console.log('Testing diagnostic endpoint...');
+            document.getElementById('diagnostic-output').innerHTML = '<p>Testing...</p>';
+            
+            fetch(API_URL + 'diagnostic.php')
+                .then(response => {
+                    console.log('Diagnostic response received:', response);
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Diagnostic data:', data);
+                    let html = '<h3>Diagnostic Results:</h3><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                    
+                    if (data.error) {
+                        html += '<p class="error">❌ ERROR: ' + data.error + '</p>';
+                    } else {
+                        html += '<p class="success">✓ API is working</p>';
+                        if (data.database === 'Connected') {
+                            html += '<p class="success">✓ Database connected</p>';
+                        } else {
+                            html += '<p class="error">✗ Database error</p>';
+                        }
+                    }
+                    
+                    document.getElementById('diagnostic-output').innerHTML = html;
+                })
+                .catch(error => {
+                    console.error('Diagnostic error:', error);
+                    document.getElementById('diagnostic-output').innerHTML = '<p class="error">Error: ' + error.message + '</p>';
+                });
+        }
+
+        function testAPI() {
+            console.log('Testing API connection...');
+            document.getElementById('api-output').innerHTML = '<p>Testing...</p>';
+            
+            fetch(API_URL + 'auth.php?action=get-profile')
+                .then(response => {
+                    console.log('Auth response:', response.status, response.statusText);
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Auth data:', data);
+                    let html = '<h3>Profile API Results:</h3><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                    
+                    if (data.success) {
+                        html += '<p class="success">✓ API working - User: ' + data.user.name + ' (' + data.user.role + ')</p>';
+                    } else {
+                        html += '<p class="error">✗ Not logged in: ' + data.message + '</p>';
+                    }
+                    
+                    document.getElementById('api-output').innerHTML = html;
+                })
+                .catch(error => {
+                    console.error('API error:', error);
+                    document.getElementById('api-output').innerHTML = '<p class="error">Error: ' + error.message + '</p>';
+                });
+        }
+
+        function testManagedSessions(courseId) {
+            console.log('Testing Manage Sessions for courseId:', courseId);
+            document.getElementById('sessions-output').innerHTML = '<p>Testing...</p>';
+            
+            fetch(API_URL + `attendance.php?action=get-sessions&course_id=${courseId}`)
+                .then(response => {
+                    console.log('Sessions response:', response.status, response.statusText);
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Sessions data:', data);
+                    let html = '<h3>Get Sessions Results:</h3><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                    
+                    if (data.success) {
+                        html += '<p class="success">✓ Sessions API working - Found ' + (data.sessions ? data.sessions.length : 0) + ' sessions</p>';
+                    } else {
+                        html += '<p class="warning">⚠ API returned error: ' + (data.message || 'Unknown') + '</p>';
+                    }
+                    
+                    document.getElementById('sessions-output').innerHTML = html;
+                })
+                .catch(error => {
+                    console.error('Sessions error:', error);
+                    document.getElementById('sessions-output').innerHTML = '<p class="error">Error: ' + error.message + '</p>';
+                });
+        }
+
+        function testFunctions() {
+            console.log('Checking functions...');
+            let html = '<h3>Function Check:</h3><pre>';
+            
+            // Check global functions
+            const functions = ['manageSessions', 'markAttendance', 'saveAttendance', 'showAlert', 'openModal', 'closeModal'];
+            let allFound = true;
+            
+            functions.forEach(func => {
+                const exists = typeof window[func] === 'function';
+                const status = exists ? '✓' : '✗';
+                const color = exists ? 'success' : 'error';
+                html += `<span class="${color}">${status} ${func}</span>\n`;
+                if (!exists) allFound = false;
+            });
+            
+            html += '</pre>';
+            
+            // Check API_URL
+            if (typeof window.API_URL !== 'undefined') {
+                html += '<p class="success">✓ API_URL is defined: ' + window.API_URL + '</p>';
+            } else {
+                html += '<p class="error">✗ API_URL is NOT defined</p>';
+            }
+            
+            if (allFound) {
+                html += '<p class="success">✓ All required functions exist!</p>';
+            } else {
+                html += '<p class="error">✗ Some functions are missing - scripts may not have loaded</p>';
+            }
+            
+            document.getElementById('functions-output').innerHTML = html;
+        }
+
+        // Test on page load
+        console.log('Debug page loaded, API_URL:', API_URL);
+        
+        window.addEventListener('load', () => {
+            console.log('Window loaded');
+            testFunctions();
+        });
+    </script>
+</body>
+</html>

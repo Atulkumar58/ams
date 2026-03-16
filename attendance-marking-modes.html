@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Marking Modes - AMS</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        .header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        .modes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .mode-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .mode-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+        .card-header {
+            padding: 30px 20px;
+            color: white;
+            font-size: 18px;
+        }
+        .card-header.bulk {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-header.individual {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .card-header h2 {
+            margin-bottom: 5px;
+            font-size: 28px;
+        }
+        .card-header .subtitle {
+            opacity: 0.9;
+            font-size: 13px;
+        }
+        .card-content {
+            padding: 30px 20px;
+        }
+        .section {
+            margin-bottom: 25px;
+        }
+        .section-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .feature-list {
+            list-style: none;
+        }
+        .feature-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+            font-size: 14px;
+        }
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .con-list li:before {
+            content: "⚠";
+            color: #f39c12;
+        }
+        .button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s;
+        }
+        .button:hover {
+            transform: scale(1.05);
+        }
+        .button.individual {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .compare-table th,
+        .compare-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        .compare-table th {
+            background: #2c3e50;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+        .compare-table td {
+            font-size: 13px;
+            color: #555;
+        }
+        .compare-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 11px;
+        }
+        .status-best {
+            background: #d5f4e6;
+            color: #27ae60;
+        }
+        .status-good {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        .features-section {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+        .features-section h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        .features-intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .intro-card {
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .intro-card.individual {
+            border-left-color: #f5576c;
+        }
+        .intro-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .intro-card p {
+            color: #7f8c8d;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .workflow {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+        .workflow h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        .workflow-step {
+            display: flex;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-right: 15px;
+        }
+        .step-content h3 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        .step-content p {
+            color: #7f8c8d;
+            font-size: 13px;
+        }
+        .code {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin-top: 10px;
+            overflow-x: auto;
+        }
+        @media (max-width: 768px) {
+            .modes-grid {
+                grid-template-columns: 1fr;
+            }
+            .features-intro-grid {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📋 Attendance Marking Modes</h1>
+            <p>Two flexible ways to mark student attendance efficiently</p>
+        </div>
+
+        <!-- Mode Cards -->
+        <div class="modes-grid">
+            <!-- Bulk Mode -->
+            <div class="mode-card">
+                <div class="card-header bulk">
+                    <h2>📋 Bulk Marking</h2>
+                    <div class="subtitle">Table View - See All Students</div>
+                </div>
+                <div class="card-content">
+                    <div class="section">
+                        <div class="section-title">✓ Advantages</div>
+                        <ul class="feature-list">
+                            <li>See all students at once</li>
+                            <li>Fastest for large groups</li>
+                            <li>Traditional table layout</li>
+                            <li>Quick bulk operations</li>
+                            <li>Efficient for 20-50 students</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">⚠ Considerations</div>
+                        <ul class="feature-list con-list">
+                            <li>Can be overwhelming for huge classes</li>
+                            <li>Smaller UI elements</li>
+                            <li>Limited remarks space</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">How to Access</div>
+                        <div class="code">Dashboard → My Courses → Manage Sessions → 📋 Bulk Mark</div>
+                    </div>
+                    <button class="button">Learn More</button>
+                </div>
+            </div>
+
+            <!-- Individual Mode -->
+            <div class="mode-card">
+                <div class="card-header individual">
+                    <h2>👤 Individual Marking</h2>
+                    <div class="subtitle">Form View - One Student at a Time</div>
+                </div>
+                <div class="card-content">
+                    <div class="section">
+                        <div class="section-title">✓ Advantages</div>
+                        <ul class="feature-list">
+                            <li>Large, clear form for each student</li>
+                            <li>Detailed remarks space</li>
+                            <li>Color-coded status cards</li>
+                            <li>Real-time visual feedback</li>
+                            <li>Perfect for careful review</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">⚠ Considerations</div>
+                        <ul class="feature-list con-list">
+                            <li>Requires scrolling through students</li>
+                            <li>Slightly slower than bulk for huge classes</li>
+                        </ul>
+                    </div>
+                    <div class="section">
+                        <div class="section-title">How to Access</div>
+                        <div class="code">Dashboard → My Courses → Manage Sessions → 👤 One by One</div>
+                    </div>
+                    <button class="button individual">Learn More</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Introduction -->
+        <div class="features-section">
+            <h2>Choose Your Marking Style</h2>
+            <div class="features-intro-grid">
+                <div class="intro-card">
+                    <h3>📋 Use Bulk Marking When...</h3>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #667eea; font-weight: bold;">→</span>
+                            You need to mark 20-50 students quickly
+                        </li>
+                        <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #667eea; font-weight: bold;">→</span>
+                            Most students attended (minimal remarks)
+                        </li>
+                        <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #667eea; font-weight: bold;">→</span>
+                            You prefer seeing all options at once
+                        </li>
+                        <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #667eea; font-weight: bold;">→</span>
+                            Speed is the priority
+                        </li>
+                    </ul>
+                </div>
+                <div class="intro-card individual">
+                    <h3>👤 Use Individual Marking When...</h3>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #f5576c; font-weight: bold;">→</span>
+                            You want careful review of each student
+                        </li>
+                        <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #f5576c; font-weight: bold;">→</span>
+                            Detailed remarks are important
+                        </li>
+                        <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #f5576c; font-weight: bold;">→</span>
+                            You prefer large, clear forms
+                        </li>
+                        <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0; color: #f5576c; font-weight: bold;">→</span>
+                            You like visual color feedback
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="features-section">
+            <h2>Head-to-Head Comparison</h2>
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>📋 Bulk Mode</th>
+                        <th>👤 Individual Mode</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>View Type</td>
+                        <td>Table (all students visible)</td>
+                        <td>Form (one student at a time)</td>
+                    </tr>
+                    <tr>
+                        <td>Speed</td>
+                        <td><span class="status-badge status-best">Fastest</span></td>
+                        <td><span class="status-badge status-good">Fast</span></td>
+                    </tr>
+                    <tr>
+                        <td>UI Size</td>
+                        <td>Compact, small elements</td>
+                        <td><span class="status-badge status-best">Large, clear</span></td>
+                    </tr>
+                    <tr>
+                        <td>Remarks Space</td>
+                        <td>Limited per student</td>
+                        <td><span class="status-badge status-best">Detailed per student</span></td>
+                    </tr>
+                    <tr>
+                        <td>Visual Feedback</td>
+                        <td>None (traditional)</td>
+                        <td><span class="status-badge status-best">Color-coded cards</span></td>
+                    </tr>
+                    <tr>
+                        <td>Best For</td>
+                        <td>20-50 students</td>
+                        <td><span class="status-badge status-best">All sizes</span></td>
+                    </tr>
+                    <tr>
+                        <td>Can Switch Anytime</td>
+                        <td colspan="2" style="text-align: center;"><span class="status-badge status-best">✓ YES - Both modes</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Workflow Guide -->
+        <div class="workflow">
+            <h2>📊 General Workflow</h2>
+            
+            <div class="workflow-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Go to Dashboard</h3>
+                    <p>Log in to your faculty account. You'll see the Faculty Dashboard.</p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Select Course</h3>
+                    <p>From "My Courses", select the course you want to mark attendance for.</p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Manage Sessions</h3>
+                    <p>Click "Manage Sessions" to see all sessions for that course.</p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Choose Marking Mode</h3>
+                    <p>For each session, choose between:</p>
+                    <ul style="margin-top: 10px;">
+                        <li><strong>📋 Bulk Mark:</strong> See all students in table format</li>
+                        <li><strong>👤 One by One:</strong> Mark each student individually with detailed forms</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>Mark Attendance</h3>
+                    <p>Select status (Present/Absent/Leave) for each student and add remarks if needed.</p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <h3>Save Records</h3>
+                    <p>Click "Save Attendance" or "Save All Attendance Records" to save your marks.</p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">7</div>
+                <div class="step-content">
+                    <h3>Complete Session</h3>
+                    <p>Once all attendance is marked, click "Complete" to lock the session (optional).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Features -->
+        <div class="features-section">
+            <h2>🌟 Key Features (Both Modes)</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                <div style="text-align: center; padding: 25px; background: #f0f9ff; border-radius: 8px;">
+                    <h3 style="color: #667eea; margin-bottom: 10px;">✓ Edit Anytime</h3>
+                    <p style="color: #555; font-size: 13px;">Change attendance records before marking session complete</p>
+                </div>
+                <div style="text-align: center; padding: 25px; background: #f0f9ff; border-radius: 8px;">
+                    <h3 style="color: #667eea; margin-bottom: 10px;">↔️ Switch Modes</h3>
+                    <p style="color: #555; font-size: 13px;">Toggle between bulk and individual marking anytime</p>
+                </div>
+                <div style="text-align: center; padding: 25px; background: #f0f9ff; border-radius: 8px;">
+                    <h3 style="color: #667eea; margin-bottom: 10px;">📝 Remarks</h3>
+                    <p style="color: #555; font-size: 13px;">Add notes for each student (e.g., "Late by 10 mins")</p>
+                </div>
+                <div style="text-align: center; padding: 25px; background: #f0f9ff; border-radius: 8px;">
+                    <h3 style="color: #667eea; margin-bottom: 10px;">📊 Auto Calculate</h3>
+                    <p style="color: #555; font-size: 13px;">System automatically calculates attendance percentage</p>
+                </div>
+                <div style="text-align: center; padding: 25px; background: #f0f9ff; border-radius: 8px;">
+                    <h3 style="color: #667eea; margin-bottom: 10px;">⚠️ Defaulter Alerts</h3>
+                    <p style="color: #555; font-size: 13px;">Automatically detect students below threshold</p>
+                </div>
+                <div style="text-align: center; padding: 25px; background: #f0f9ff; border-radius: 8px;">
+                    <h3 style="color: #667eea; margin-bottom: 10px;">✉️ Email Notifications</h3>
+                    <p style="color: #555; font-size: 13px;">Send alerts to low-attendance students</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

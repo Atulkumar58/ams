@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Attendance Guide - AMS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #34495e; margin-top: 30px; }
+        .step {
+            background: #ecf0f1;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+            border-radius: 4px;
+        }
+        .step-number {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        .code {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: 'Courier New';
+            overflow-x: auto;
+        }
+        .button-guide {
+            background: #e8f4f8;
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 3px solid #3498db;
+        }
+        .feature {
+            background: #f0f9ff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .success { color: #27ae60; font-weight: bold; }
+        .warning { color: #f39c12; font-weight: bold; }
+        .danger { color: #e74c3c; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Faculty Attendance Marking Guide</h1>
+
+        <h2>📚 How to Mark & Manage Attendance</h2>
+
+        <div class="step">
+            <span class="step-number">1</span>
+            <strong>Log in to Dashboard</strong>
+            <p>Log in with your faculty email and password. You'll see the Faculty Dashboard.</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">2</span>
+            <strong>Access Attendance Options</strong>
+            <p>In the sidebar menu, you have THREE ways to manage attendance:</p>
+            <div style="margin-left: 20px; margin-top: 10px;">
+                <button class="button-guide">
+                    📋 My Courses → Select Course → Manage Sessions
+                </button>
+                <p><em>Best for: Viewing all sessions for a specific course and marking attendance</em></p>
+
+                <button class="button-guide">
+                    📅 Sessions → Select Course → Manage Sessions
+                </button>
+                <p><em>Best for: Quick access to all your course sessions</em></p>
+
+                <button class="button-guide">
+                    ⚠️ Defaulters → Select Course → View Defaulters
+                </button>
+                <p><em>Best for: Identifying and alerting low-attendance students</em></p>
+            </div>
+        </div>
+
+        <div class="step">
+            <span class="step-number">3</span>
+            <strong>Create an Attendance Session</strong>
+            <p>From <strong>"My Courses"</strong>:</p>
+            <ul>
+                <li>Click on a course to view details</li>
+                <li>Click <span class="success">"Manage Sessions"</span> button</li>
+                <li>Click <span class="success">"+ New Session"</span> button</li>
+                <li>Fill in:
+                    <ul>
+                        <li><strong>Date:</strong> When the session occurred</li>
+                        <li><strong>Time:</strong> Session time</li>
+                        <li><strong>Description:</strong> (Optional) e.g., "Lecture on Chapter 5"</li>
+                    </ul>
+                </li>
+                <li>Click <span class="success">"Create Session"</span></li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <span class="step-number">4</span>
+            <strong>Mark Attendance</strong>
+            <p>Once session is created:</p>
+            <ul>
+                <li>The session appears in the session list</li>
+                <li>Click <span class="success">"Mark Attendance"</span> button for the session</li>
+                <li>You'll see a table with all enrolled students</li>
+                <li>For each student, select:
+                    <ul>
+                        <li><strong>Present</strong> - Student attended</li>
+                        <li><strong>Absent</strong> - Student didn't attend</li>
+                        <li><strong>Leave</strong> - Student had approved leave</li>
+                    </ul>
+                </li>
+                <li>Optionally add <span class="warning">Remarks</span> (e.g., "Late by 10 mins")</li>
+                <li>Click <span class="success">"Save Attendance"</span></li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <span class="step-number">5</span>
+            <strong>Complete a Session</strong>
+            <p>After attendance is marked:</p>
+            <ul>
+                <li>Click <span class="success">"Complete"</span> button for the session</li>
+                <li>Status changes from "ongoing" to "completed"</li>
+                <li><span class="warning">Note:</span> Cannot modify attendance after completing</li>
+            </ul>
+        </div>
+
+        <h2>📊 View Attendance Statistics</h2>
+
+        <div class="feature">
+            <h3>Individual Student Attendance</h3>
+            <p>Track individual student attendance percentage:</p>
+            <ul>
+                <li>Go to <strong>"My Courses"</strong> and select a course</li>
+                <li>View enrolled students list</li>
+                <li>Student attendance % is displayed</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h3>Defaulter Students</h3>
+            <p>Identify students below attendance threshold:</p>
+            <ul>
+                <li>Go to <span class="success">"Defaulters"</span> in sidebar</li>
+                <li>Select a course (threshold shown)</li>
+                <li>See all students below threshold</li>
+                <li>Click <span class="success">"Send Email"</span> to alert individual students</li>
+                <li>Or <span class="success">"Send Alerts to All"</span> to email all defaulters at once</li>
+            </ul>
+        </div>
+
+        <h2>⚙️ Dashboard Statistics</h2>
+
+        <div class="feature">
+            <p>Your Faculty Dashboard shows:</p>
+            <ul>
+                <li><span class="success">Total Courses:</span> Number of courses you created</li>
+                <li><span class="success">Total Sessions:</span> Total attendance sessions across all courses</li>
+                <li><span class="success">Defaulter Students:</span> Count of students below attendance threshold</li>
+            </ul>
+        </div>
+
+        <h2>🎯 Quick Tips</h2>
+
+        <ul style="background: #fff9e6; padding: 20px; border-left: 4px solid #f39c12; border-radius: 4px;">
+            <li><strong>Bulk Marking:</strong> Create session → All students appear at once → Mark all → Save once</li>
+            <li><strong>Edit Attendance:</strong> Re-click Mark Attendance for a session to modify records</li>
+            <li><strong>Leave Management:</strong> Use "Leave" status for approved absences (won't count as absent)</li>
+            <li><strong>Automatic Alerts:</strong> System detects defaulters automatically based on threshold</li>
+            <li><strong>Attendance Threshold:</strong> Set when creating course (e.g., 75%). Adjustable anytime.</li>
+            <li><strong>Export Option:</strong> Use browser's print function to export attendance reports</li>
+        </ul>
+
+        <h2>🔧 Troubleshooting</h2>
+
+        <div style="background: #fdeef0; padding: 20px; border-left: 4px solid #e74c3c; border-radius: 4px;">
+            <h3>Problem: "No students appear when marking attendance"</h3>
+            <p>✓ Solution: Ensure students have<span class="success">enrolled and been approved</span> for the course</p>
+
+            <h3>Problem: "Can't mark attendance after completing session"</h3>
+            <p>✓ Solution: Sessions are locked after completion. Delete and recreate if needed.</p>
+
+            <h3>Problem: "Default alerts not sending"</h3>
+            <p>✓ Solution: Ensure email is enabled in server config and student emails are verified</p>
+
+            <h3>Problem: "Attendance not saving"</h3>
+            <p>✓ Solution: Check browser console (F12) for errors. Ensure session is still open (not completed)</p>
+        </div>
+
+        <h2>📞 Need Help?</h2>
+        <p>Check the browser's Developer Console (F12) for any error messages. Contact system administrator if issues persist.</p>
+
+        <hr style="margin-top: 40px; border: none; border-top: 2px solid #ddd;">
+        <p style="text-align: center; color: #7f8c8d; font-size: 12px;">
+            Attendance Management System v1.0 | Faculty Guide
+        </p>
+    </div>
+</body>
+</html>

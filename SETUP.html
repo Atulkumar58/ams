@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SETUP GUIDE - Attendance Management System</title>
+    <link rel="stylesheet" href="public/css/style.css">
+    <style>
+        body {
+            background: #f5f5f5;
+        }
+
+        .setup-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+        }
+
+        .setup-container h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        .setup-section {
+            margin-bottom: 40px;
+        }
+
+        .setup-section h2 {
+            color: #2c3e50;
+            margin: 20px 0 15px 0;
+            font-size: 22px;
+        }
+
+        .setup-section h3 {
+            color: #34495e;
+            margin: 15px 0 10px 0;
+        }
+
+        .setup-section p,
+        .setup-section li {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .setup-section ul,
+        .setup-section ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #27ae60;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .note {
+            background: #d1ecf1;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+        }
+
+        table td,
+        table th {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        table th {
+            background: #34495e;
+            color: white;
+        }
+
+        table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="setup-container">
+        <h1>🚀 Attendance Management System - Complete Setup Guide</h1>
+
+        <div class="success">
+            <strong>✓ Installation Completed!</strong> Now follow these steps to get the system running.
+        </div>
+
+        <div class="setup-section">
+            <h2>1. Database Setup</h2>
+            <p>The database schema has been provided. Follow these steps to create it:</p>
+
+            <h3>Method A: Using phpMyAdmin (Recommended for Beginners)</h3>
+            <ol>
+                <li>Open phpMyAdmin: <code>http://localhost/phpmyadmin</code></li>
+                <li>Click on "Databases" tab</li>
+                <li>Create a new database named <code>ams_db</code></li>
+                <li>Click on the new <code>ams_db</code> database</li>
+                <li>Go to "SQL" tab</li>
+                <li>Copy the entire content from <code>database.sql</code> file</li>
+                <li>Paste it in the SQL editor</li>
+                <li>Click "Go" to execute all queries</li>
+            </ol>
+
+            <h3>Method B: Using Command Line</h3>
+            <div class="code-block">
+# Navigate to project folder
+cd c:\xampp\htdocs\ams
+
+# Login to MySQL
+mysql -u root -p
+
+# Create database and import schema
+source database.sql;
+            </div>
+
+            <div class="success">
+                <strong>✓ Database Created</strong> - Tables: users, courses, sessions, attendance, course_enrollments, email_logs
+            </div>
+        </div>
+
+        <div class="setup-section">
+            <h2>2. Email Configuration (CRITICAL)</h2>
+            <p>For email verification, password reset, and alerts to work, you MUST configure Gmail SMTP.</p>
+
+            <h3>Step 1: Enable 2-Factor Authentication on Gmail</h3>
+            <ol>
+                <li>Go to <code>https://myaccount.google.com</code></li>
+                <li>Click "Security" in left menu</li>
+                <li>Enable "2-Step Verification"</li>
+                <li>Complete the setup process</li>
+            </ol>
+
+            <h3>Step 2: Generate App Password</h3>
+            <ol>
+                <li>Go to <code>https://myaccount.google.com/apppasswords</code></li>
+                <li>Select "Mail" and "Windows Computer"</li>
+                <li>Click "Generate"</li>
+                <li>Copy the 16-character password</li>
+            </ol>
+
+            <h3>Step 3: Update Configuration</h3>
+            <p>Edit <code>config/config.php</code>:</p>
+            <div class="code-block">
+define('SMTP_USER', 'your_email@gmail.com');  // Your Gmail address
+define('SMTP_PASS', 'xxxx xxxx xxxx xxxx');   // 16-char app password
+define('SENDER_EMAIL', 'your_email@gmail.com');
+            </div>
+
+            <div class="warning">
+                <strong>⚠️ Important:</strong> Never share these credentials. Keep the app password secure!
+            </div>
+
+            <div class="note">
+                <strong>ℹ️ Alternative:</strong> If you don't want to use Gmail, you can use:
+                <ul>
+                    <li>SendGrid (free tier available)</li>
+                    <li>Mailgun</li>
+                    <li>Local SMTP server</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="setup-section">
+            <h2>3. Start the Application</h2>
+
+            <h3>Start XAMPP Services</h3>
+            <ol>
+                <li>Open XAMPP Control Panel</li>
+                <li>Click "Start" button for Apache</li>
+                <li>Click "Start" button for MySQL</li>
+                <li>Both should show "Running" status</li>
+            </ol>
+
+            <h3>Access the Application</h3>
+            <p>Open your browser and go to:</p>
+            <div class="code-block">
+http://localhost/ams/
+            </div>
+
+            <div class="success">
+                <strong>✓ Application Running</strong> - You should see the landing page with login/signup buttons
+            </div>
+        </div>
+
+        <div class="setup-section">
+            <h2>4. First-Time Usage</h2>
+
+            <h3>Create Faculty Account</h3>
+            <ol>
+                <li>Click "Sign Up"</li>
+                <li>Fill in details:
+                    <ul>
+                        <li>Full Name: Eg. "Dr. John Smith"</li>
+                        <li>Email: Your personal email</li>
+                        <li>Role: Select "Faculty"</li>
+                        <li>Phone: Your phone number (optional)</li>
+                        <li>Password: Strong password (min 6 chars)</li>
+                    </ul>
+                </li>
+                <li>Click "Create Account"</li>
+                <li>Check your email for verification link</li>
+                <li>Click verification link in email</li>
+                <li>Login with credentials</li>
+            </ol>
+
+            <h3>Create Student Account</h3>
+            <ol>
+                <li>Click "Sign Up"</li>
+                <li>Fill in details with Role as "Student"</li>
+                <li>Complete email verification</li>
+                <li>Login with credentials</li>
+            </ol>
+
+            <div class="note">
+                <strong>ℹ️ Email Verification:</strong> Check spam/promotions folder if you don't see the email immediately.
+            </div>
+        </div>
+
+        <div class="setup-section">
+            <h2>5. Faculty Operations</h2>
+
+            <h3>Creating a Course</h3>
+            <ol>
+                <li>Login as Faculty</li>
+                <li>Click "+ New Course" button</li>
+                <li>Fill course details:
+                    <table>
+                        <tr>
+                            <th>Field</th>
+                            <th>Description</th>
+                            <th>Example</th>
+                        </tr>
+                        <tr>
+                            <td>Course Code</td>
+                            <td>Unique identifier for course</td>
+                            <td>CS101</td>
+                        </tr>
+                        <tr>
+                            <td>Course Name</td>
+                            <td>Full name of the course</td>
+                            <td>Introduction to Programming</td>
+                        </tr>
+                        <tr>
+                            <td>Description</td>
+                            <td>Brief description of course</td>
+                            <td>Basics of programming fundamentals</td>
+                        </tr>
+                        <tr>
+                            <td>Credits</td>
+                            <td>Credit hours (1-6)</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>Max Students</td>
+                            <td>Maximum enrollment</td>
+                            <td>50</td>
+                        </tr>
+                        <tr>
+                            <td>Attendance Threshold</td>
+                            <td>Minimum attendance %</td>
+                            <td>75</td>
+                        </tr>
+                    </table>
+                </li>
+                <li>Click "Create Course"</li>
+            </ol>
+
+            <h3>Creating Attendance Sessions</h3>
+            <ol>
+                <li>Go to "My Courses"</li>
+                <li>Click "View" on a course</li>
+                <li>Click "Manage Sessions"</li>
+                <li>Click "+ New Session"</li>
+                <li>Fill in:
+                    <ul>
+                        <li>Date: Session date</li>
+                        <li>Time: Session time</li>
+                        <li>Description: Optional notes</li>
+                    </ul>
+                </li>
+                <li>Click "Create Session"</li>
+            </ol>
+
+            <h3>Marking Attendance</h3>
+            <ol>
+                <li>Go to Sessions of a course</li>
+                <li>Click "Mark Attendance" button</li>
+                <li>Select status for each student:
+                    <ul>
+                        <li><strong>Present</strong> - Student attended</li>
+                        <li><strong>Absent</strong> - Student did not attend</li>
+                        <li><strong>Leave</strong> - Approved leave</li>
+                    </ul>
+                </li>
+                <li>Add remarks if needed</li>
+                <li>Click "Save Attendance"</li>
+            </ol>
+
+            <h3>Managing Defaulter Students</h3>
+            <ol>
+                <li>Go to course details</li>
+                <li>Click "View Defaulters"</li>
+                <li>System shows students below threshold automatically</li>
+                <li>Click "Send Alerts" or individual "Send Email" buttons</li>
+                <li>Emails are sent automatically with attendance warnings</li>
+            </ol>
+        </div>
+
+        <div class="setup-section">
+            <h2>6. Student Operations</h2>
+
+            <h3>Enrolling in Courses</h3>
+            <ol>
+                <li>Login as Student</li>
+                <li>Click "Browse Courses" tab</li>
+                <li>See all available courses by faculty</li>
+                <li>Click "Request Join" for desired course</li>
+                <li>Faculty will receive and approve/reject request</li>
+                <li>Once approved, course appears in "My Courses"</li>
+            </ol>
+
+            <h3>Checking Attendance</h3>
+            <ol>
+                <li>Go to "My Courses"</li>
+                <li>Click "View Attendance" for a course</li>
+                <li>See all attendance records:
+                    <ul>
+                        <li>Session date and time</li>
+                        <li>Your attendance status</li>
+                        <li>Any remarks from instructor</li>
+                    </ul>
+                </li>
+                <li>Statistics show:
+                    <ul>
+                        <li>Total sessions</li>
+                        <li>Classes attended</li>
+                        <li>Classes missed</li>
+                        <li>Overall attendance percentage</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h3>Monitoring Request Status</h3>
+            <ol>
+                <li>Click "My Requests" tab</li>
+                <li>See status of enrollment requests:
+                    <ul>
+                        <li><strong>Pending</strong> - Waiting for approval</li>
+                        <li><strong>Approved</strong> - Ready to enroll</li>
+                        <li><strong>Rejected</strong> - Request was denied</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <div class="setup-section">
+            <h2>7. Troubleshooting</h2>
+
+            <h3>Problem: "Database Connection Error"</h3>
+            <div class="code-block">
+Solution:
+1. Verify MySQL is running in XAMPP Control Panel
+2. Check credentials in config/Database.php
+3. Ensure database ams_db exists in phpMyAdmin
+            </div>
+
+            <h3>Problem: "Email Not Sending"</h3>
+            <div class="code-block">
+Solution:
+1. Verify Gmail credentials in config/config.php
+2. Use app password, NOT your regular Gmail password
+3. Ensure 2-Factor authentication is enabled
+4. Check if less secure apps are allowed
+5. Test by resetting password
+            </div>
+
+            <h3>Problem: "Session Issues / Logout Problems"</h3>
+            <div class="code-block">
+Solution:
+1. Clear browser cookies
+2. Ensure sessions folder is writable
+3. Check php.ini for session configuration
+4. Try in incognito/private mode
+            </div>
+
+            <h3>Problem: "Attendance Not Saving"</h3>
+            <div class="code-block">
+Solution:
+1. Check browser console for JavaScript errors (F12)
+2. Verify database has attendance table
+3. Check API responses in Network tab
+4. Ensure proper POST request format
+            </div>
+
+            <h3>Problem: "404 Not Found Errors"</h3>
+            <div class="code-block">
+Solution:
+1. Verify folder is in correct location: c:\xampp\htdocs\ams\
+2. Ensure Apache is running
+3. Check file/folder names are correct (case-sensitive on Linux)
+4. Clear browser cache (Ctrl+Shift+Delete)
+            </div>
+        </div>
+
+        <div class="setup-section">
+            <h2>8. File Permissions</h2>
+            <p>Ensure these folders are writable:</p>
+            <div class="code-block">
+chmod 755 /ams/uploads/
+chmod 755 /ams/config/
+chmod 755 /ams/api/
+            </div>
+
+            <div class="note">
+                <strong>ℹ️ Windows Note:</strong> Usually permissions are handled automatically. If you face issues, right-click folder → Properties → Security → Edit permissions.
+            </div>
+        </div>
+
+        <div class="setup-section">
+            <h2>9. Security Best Practices</h2>
+            <ul>
+                <li>✓ Change default config passwords in production</li>
+                <li>✓ Use HTTPS in production environment</li>
+                <li>✓ Keep PHP and MySQL updated</li>
+                <li>✓ Regularly backup your database</li>
+                <li>✓ Don't share database credentials</li>
+                <li>✓ Use strong passwords for all accounts</li>
+                <li>✓ Enable email verification for all registrations</li>
+                <li>✓ Implement rate limiting for login attempts</li>
+            </ul>
+        </div>
+
+        <div class="setup-section">
+            <h2>10. Backup & Maintenance</h2>
+
+            <h3>Backup Database</h3>
+            <div class="code-block">
+# Using mysqldump
+mysqldump -u root -p ams_db > ams_backup.sql
+
+# Then restore with:
+mysql -u root -p ams_db < ams_backup.sql
+            </div>
+
+            <h3>Backup Files</h3>
+            <div class="code-block">
+# Windows
+xcopy c:\xampp\htdocs\ams C:\backup\ams /E /H /I
+
+# Linux/Mac
+cp -r /var/www/html/ams /backup/ams
+            </div>
+        </div>
+
+        <div class="setup-section">
+            <h2>Support & Help</h2>
+            <ul>
+                <li>📧 Check email spam/promotions folder for verification emails</li>
+                <li>🔍 Use browser developer tools (F12) to debug issues</li>
+                <li>📋 Check error logs in browser console</li>
+                <li>🔄 Restart Apache and MySQL if facing persistent issues</li>
+                <li>🗑️ Clear browser cache if seeing old content</li>
+            </ul>
+        </div>
+
+        <div class="success" style="margin-top: 40px;">
+            <strong>✓ Setup Complete!</strong><br>
+            Your Attendance Management System is ready to use. Start by creating your first course!
+        </div>
+    </div>
+</body>
+</html>

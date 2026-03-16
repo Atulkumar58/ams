@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Individual Attendance Marking Guide - AMS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            border-left: 4px solid #3498db;
+            padding-left: 10px;
+        }
+        h3 {
+            color: #2c3e50;
+        }
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .mode-card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        .mode-card h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .mode-card.individual {
+            border-left-color: #27ae60;
+        }
+        .mode-card.bulk {
+            border-left-color: #3498db;
+        }
+        .pros {
+            background: #f0fdf4;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .cons {
+            background: #fef5f5;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .step {
+            background: #ecf0f1;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+            border-radius: 4px;
+        }
+        .step-number {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        .feature-box {
+            background: #fef9e7;
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #ecf0f1;
+            font-weight: bold;
+        }
+        .demo-box {
+            background: #e8f4f8;
+            border: 2px dashed #3498db;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 12px;
+            margin: 0 3px;
+        }
+        .status-present {
+            background: #d5f4e6;
+            color: #27ae60;
+        }
+        .status-absent {
+            background: #fadbd8;
+            color: #e74c3c;
+        }
+        .status-leave {
+            background: #fef5e7;
+            color: #f39c12;
+        }
+        ul { margin: 10px 0; padding-left: 20px; }
+        li { margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👤 Individual Attendance Marking Guide</h1>
+        <p style="color: #7f8c8d; font-size: 14px;">Step-by-step guide for marking student attendance one by one with detailed review</p>
+
+        <h2>Overview</h2>
+        <p>The new <span class="highlight">One-by-One Individual Attendance Marking Module</span> lets you mark each student's attendance with a detailed, easy-to-use form. Perfect for:</p>
+        <ul>
+            <li>⏱️ Careful review of each student's attendance</li>
+            <li>📝 Adding detailed remarks for each student</li>
+            <li>✓ Immediate visual feedback as you mark students</li>
+            <li>🔍 Double-checking attendance before saving</li>
+        </ul>
+
+        <h2>Two Marking Modes Comparison</h2>
+
+        <div class="comparison">
+            <div class="mode-card bulk">
+                <h3>📋 Bulk Marking Mode</h3>
+                <p><strong>Best for:</strong> Quick marking of large classes</p>
+                <div class="pros">
+                    <strong style="color: #27ae60;">✓ Pros:</strong>
+                    <ul style="margin-top: 5px; margin-bottom: 0;">
+                        <li>See all students at once</li>
+                        <li>Fastest for large groups</li>
+                        <li>Save all at once</li>
+                    </ul>
+                </div>
+                <div class="cons" style="margin-top: 10px;">
+                    <strong style="color: #e74c3c;">✗ Cons:</strong>
+                    <ul style="margin-top: 5px; margin-bottom: 0;">
+                        <li>Can be overwhelming</li>
+                        <li>Smaller UI elements</li>
+                        <li>Less space for remarks</li>
+                    </ul>
+                </div>
+                <p style="font-size: 12px; color: #7f8c8d; margin: 10px 0 0 0;">Good for 20-50 students</p>
+            </div>
+
+            <div class="mode-card individual">
+                <h3>👤 Individual Mode (NEW!)</h3>
+                <p><strong>Best for:</strong> Careful review of each student</p>
+                <div class="pros">
+                    <strong style="color: #27ae60;">✓ Pros:</strong>
+                    <ul style="margin-top: 5px; margin-bottom: 0;">
+                        <li>Large, clear form for each student</li>
+                        <li>Detailed remarks space</li>
+                        <li>Color-coded status cards</li>
+                        <li>Visual feedback</li>
+                    </ul>
+                </div>
+                <div class="cons" style="margin-top: 10px;">
+                    <strong style="color: #e74c3c;">✗ Cons:</strong>
+                    <ul style="margin-top: 5px; margin-bottom: 0;">
+                        <li>Requires scrolling</li>
+                        <li>Slightly slower for very large classes</li>
+                    </ul>
+                </div>
+                <p style="font-size: 12px; color: #7f8c8d; margin: 10px 0 0 0;">Good for all sizes, especially 10-100 students</p>
+            </div>
+        </div>
+
+        <h2>Step-by-Step Guide: One-by-One Marking</h2>
+
+        <div class="step">
+            <span class="step-number">1</span>
+            <strong>Navigate to Sessions Management</strong>
+            <p style="margin: 10px 0 0 0; color: #7f8c8d;">
+                Dashboard → <strong>My Courses</strong> → Select Course → <strong>Manage Sessions</strong>
+            </p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">2</span>
+            <strong>View Sessions List</strong>
+            <p style="margin: 10px 0 0 0; color: #7f8c8d;">
+                Find the session you want to mark attendance for. You'll see two marking options:
+            </p>
+            <table style="margin-top: 10px;">
+                <tr>
+                    <td><strong>📋 Bulk Mark</strong></td>
+                    <td>Table view with all students (traditional mode)</td>
+                </tr>
+                <tr>
+                    <td><strong>👤 One by One</strong></td>
+                    <td>Individual form for each student (NEW!)</td>
+                </tr>
+            </table>
+            <p style="margin: 10px 0 0 0; color: #7f8c8d;">Click <strong>👤 One by One</strong> button</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">3</span>
+            <strong>Individual Attendance Form Loads</strong>
+            <p style="margin: 10px 0 0 0; color: #7f8c8d;">
+                You'll see all enrolled students, each on their own card with three sections:
+            </p>
+            <div style="margin: 15px 0; background: white; padding: 15px; border: 2px solid #ecf0f1; border-radius: 4px;">
+                <div style="margin: 10px 0;">
+                    <strong>🎓 Student Section:</strong> Shows avatar, name, and email
+                </div>
+                <div style="margin: 10px 0;">
+                    <strong>✓/✗ Status Buttons:</strong> Three colored options:
+                    <div style="margin: 10px 0; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <span class="status-badge status-present">✓ Present</span>
+                        <span class="status-badge status-absent">✗ Absent</span>
+                        <span class="status-badge status-leave">📄 Leave</span>
+                    </div>
+                </div>
+                <div style="margin: 10px 0;">
+                    <strong>📝 Remarks Field:</strong> Optional notes like "Late by 10 mins", "Medical certificate", etc.
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <span class="step-number">4</span>
+            <strong>Mark Each Student</strong>
+            <p style="margin: 10px 0 0 0; color: #7f8c8d;">
+                For each student:
+            </p>
+            <ul style="margin: 10px 0 0 0;">
+                <li><strong>Click a status button</strong> - Card color changes to match (green/red/yellow)</li>
+                <li><strong>Add remarks</strong> (optional) in the remarks field</li>
+                <li><strong>Move to next student</strong> - Scroll down or continue</li>
+                <li><strong>Real-time validation</strong> - See if student is marked</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <span class="step-number">5</span>
+            <strong>Review Before Saving</strong>
+            <p style="margin: 10px 0 0 0; color: #7f8c8d;">
+                Look at the card colors as you scroll:
+            </p>
+            <table style="margin-top: 10px;">
+                <tr>
+                    <td style="width: 150px;"><strong>Color</strong></td>
+                    <td><strong>Meaning</strong></td>
+                </tr>
+                <tr>
+                    <td style="background: #f0fdf4;">🟢 Green</td>
+                    <td>Student marked as Present/Leave</td>
+                </tr>
+                <tr>
+                    <td style="background: #fef5f5;">🔴 Red</td>
+                    <td>Student marked as Absent</td>
+                </tr>
+                <tr>
+                    <td style="background: #fffbf0;">🟡 Yellow</td>
+                    <td>Student marked as Leave</td>
+                </tr>
+                <tr>
+                    <td style="background: white; border: 2px solid #ecf0f1;">⚪ Gray Border</td>
+                    <td>Not yet marked (if not selected)</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="step">
+            <span class="step-number">6</span>
+            <strong>Save All Records</strong>
+            <p style="margin: 10px 0 0 0; color: #7f8c8d;">
+                Click the large button at the bottom:
+            </p>
+            <div style="margin: 10px 0; padding: 15px; background: #e8f4f8; border-radius: 4px;">
+                <button style="background: #3498db; color: white; padding: 12px 30px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 14px;">
+                    💾 Save All Attendance Records
+                </button>
+            </div>
+            <p style="margin: 10px 0 0 0; color: #7f8c8d;">
+                System will save all marked students and show a success message
+            </p>
+        </div>
+
+        <h2>Features of Individual Mode</h2>
+
+        <div class="feature-box">
+            <h3 style="margin-top: 0;">🎨 Visual Feedback</h3>
+            <p>Each student card automatically changes color based on your selection:</p>
+            <ul>
+                <li><strong>Green background:</strong> Present or Leave selected</li>
+                <li><strong>Red background:</strong> Absent selected</li>
+                <li><strong>Yellow background:</strong> Leave selected</li>
+            </ul>
+            <p style="color: #7f8c8d; font-size: 12px;">This helps you quickly spot unmarked students</p>
+        </div>
+
+        <div class="feature-box">
+            <h3 style="margin-top: 0;">📊 Student Summary</h3>
+            <p>At the top of the page, you'll see:</p>
+            <ul>
+                <li><strong>Session details:</strong> Date, time, and description</li>
+                <li><strong>Total students count:</strong> How many students to mark</li>
+                <li>Quick switch back to bulk view if needed</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h3 style="margin-top: 0;">📝 Remarks Field</h3>
+            <p>Each student has a dedicated remarks field for notes:</p>
+            <ul>
+                <li>"Late by 10 minutes"</li>
+                <li>"Medical certificate attached"</li>
+                <li>"Permission to leave early"</li>
+                <li>"Traveled for family emergency"</li>
+            </ul>
+            <p style="color: #7f8c8d; font-size: 12px;">Remarks are optional but helpful for record-keeping</p>
+        </div>
+
+        <div class="feature-box">
+            <h3 style="margin-top: 0;">🔄 Edit Existing Records</h3>
+            <p>If you came back to mark attendance and some students already have records:</p>
+            <ul>
+                <li>Their previous status will be pre-selected</li>
+                <li>Their previous remarks will be pre-filled</li>
+                <li>You can modify any of them</li>
+                <li>Just save again to update</li>
+            </ul>
+        </div>
+
+        <h2>Attendance Status Explained</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Status</th>
+                    <th>When to Use</th>
+                    <th>Counts Towards %</th>
+                    <th>Example Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="status-badge status-present">✓ Present</span></td>
+                    <td>Student was in class</td>
+                    <td style="color: #27ae60; font-weight: bold;">YES (100%)</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td><span class="status-badge status-absent">✗ Absent</span></td>
+                    <td>Student did not attend</td>
+                    <td style="color: #e74c3c; font-weight: bold;">NO (0%)</td>
+                    <td>"No information provided"</td>
+                </tr>
+                <tr>
+                    <td><span class="status-badge status-leave">📄 Leave</span></td>
+                    <td>Student had approved leave</td>
+                    <td style="color: #f39c12; font-weight: bold;">YES (100%)</td>
+                    <td>"Medical certificate", "University event"</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Tips & Best Practices</h2>
+
+        <ul>
+            <li>✓ <strong>Mark attendance same day:</strong> Memory is fresh, details clear</li>
+            <li>✓ <strong>Use remarks for context:</strong> Helps students remember and shows you care</li>
+            <li>✓ <strong>Check student names carefully:</strong> Avoid mixing up students</li>
+            <li>✓ <strong>Use Leave wisely:</strong> Only for genuinely approved absences</li>
+            <li>✓ <strong>Review before saving:</strong> Look at card colors to spot errors</li>
+            <li>🚫 <strong>Don't:</strong> Mark attendance for students not present without documentation</li>
+        </ul>
+
+        <h2>Keyboard Tips</h2>
+
+        <div style="background: #f0f9ff; padding: 15px; border-radius: 4px;">
+            <p><strong>⌨️ Speed up marking with these tips:</strong></p>
+            <ul>
+                <li>Click on radio buttons to mark status quickly</li>
+                <li>Use Tab key to jump between fields</li>
+                <li>Scroll through all students methodically</li>
+                <li>Review colors to spot unmarked students</li>
+            </ul>
+        </div>
+
+        <h2>Troubleshooting</h2>
+
+        <div style="background: #fed7d7; padding: 15px; border-radius: 4px; margin: 15px 0;">
+            <h3 style="margin-top: 0;">❓ No students appear</h3>
+            <p>✓ <strong>Solution:</strong> Check if students are enrolled AND approved for the course. Unapproved enrollments won't appear.</p>
+        </div>
+
+        <div style="background: #fed7d7; padding: 15px; border-radius: 4px; margin: 15px 0;">
+            <h3 style="margin-top: 0;">❓ Card colors not changing</h3>
+            <p>✓ <strong>Solution:</strong> Make sure you're clicking the status button (not the label). Try clicking the colored button directly.</p>
+        </div>
+
+        <div style="background: #fed7d7; padding: 15px; border-radius: 4px; margin: 15px 0;">
+            <h3 style="margin-top: 0;">❓ Data not saving</h3>
+            <p>✓ <strong>Solution:</strong> Check if session is still "ongoing" (not completed). Once marked "Complete", no edits allowed.</p>
+        </div>
+
+        <div style="background: #fed7d7; padding: 15px; border-radius: 4px; margin: 15px 0;">
+            <h3 style="margin-top: 0;">❓ Want to switch to bulk view</h3>
+            <p>✓ <strong>Solution:</strong> Click "Switch to Bulk View" button at the top of the page. You can go back and forth anytime.</p>
+        </div>
+
+        <h2>Switching Between Modes</h2>
+
+        <p style="background: #fffbea; padding: 15px; border-radius: 4px; border-left: 4px solid #f39c12;">
+            📌 <strong>You can switch between bulk and individual modes anytime!</strong> Just click the appropriate button:
+            <ul style="margin: 10px 0;">
+                <li>In <strong>Individual Mode:</strong> Click "Switch to Bulk View" button</li>
+                <li>In <strong>Bulk Mode:</strong> Click "One by One" dropdown option</li>
+                <li>Your progress is preserved - you can continue where you left off</li>
+            </ul>
+        </p>
+
+        <hr style="margin: 40px 0; border: none; border-top: 2px solid #ddd;">
+        <p style="text-align: center; color: #7f8c8d;">
+            👤 Individual Attendance Marking Module | AMS v1.0 | Complete Guide
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,116 @@
+QUICK START GUIDE - Attendance Management System
+================================================
+
+1. INSTALLATION (5 minutes)
+   ├─ Copy ams folder to c:\xampp\htdocs\
+   ├─ Open phpMyAdmin: http://localhost/phpmyadmin
+   ├─ Create database "ams_db"
+   ├─ Import database.sql file
+   ├─ Edit config/config.php with Gmail credentials
+   └─ Start Apache and MySQL in XAMPP
+
+2. ACCESS APPLICATION
+   ├─ Open: http://localhost/ams/
+   ├─ Sign up as Faculty
+   ├─ Verify email
+   └─ Login
+
+3. CREATE FIRST COURSE (2 minutes)
+   ├─ Click "+ New Course"
+   ├─ Fill: Code, Name, Credits, Max Students, Threshold
+   └─ Click "Create Course"
+
+4. ADD STUDENTS TO COURSE
+   ├─ Create student account(s)
+   ├─ Students request to join your course
+   ├─ View enrollment requests
+   └─ Approve students
+
+5. CREATE SESSION & MARK ATTENDANCE (1 minute)
+   ├─ Click "Manage Sessions"
+   ├─ Create new session with date/time
+   ├─ Click "Mark Attendance"
+   ├─ Select status for each student
+   └─ Save
+
+6. CHECK STUDENT ATTENDANCE (Student view)
+   ├─ Login as student
+   ├─ Go to "My Courses"
+   ├─ Click "View Attendance"
+   └─ See percentage and detailed records
+
+7. MONITOR DEFAULTERS (Faculty view)
+   ├─ Go to course
+   ├─ Click "View Defaulters"
+   ├─ See students below threshold
+   └─ Send alert emails
+
+KEYBOARD SHORTCUTS
+==================
+Ctrl+Shift+Delete - Clear browser cache
+F12 - Open developer console
+Alt+F4 - Close browser
+
+COMMON ISSUES & FIXES
+====================
+
+Issue: Cannot login
+Fix: 
+  1. Verify email first
+  2. Check if MySQL is running
+  3. Clear browser cookies
+
+Issue: Emails not sending
+Fix:
+  1. Check Gmail credentials in config.php
+  2. Use app password, not regular password
+  3. Enable 2-Factor authentication on Gmail
+  4. Check spam folder
+
+Issue: Sessions not saving
+Fix:
+  1. Check browser console (F12)
+  2. Verify database is connected
+  3. Check Apache/PHP logs
+
+Issue: Students not showing in "Mark Attendance"
+Fix:
+  1. Verify students are enrolled
+  2. Check enrollment status is "approved"
+  3. Refresh page
+
+DEFAULT SETTINGS
+================
+Attendance Threshold: 75%
+Session Status: pending/completed
+User Roles: faculty, student
+Password Min Length: 6 characters
+
+IMPORTANT CREDENTIALS
+====================
+Database: ams_db
+Default User: root
+Default Password: (blank)
+
+⚠️  BEFORE GOING TO PRODUCTION
+=============================
+1. Change database password
+2. Enable HTTPS
+3. Change SECRET keys
+4. Disable error display
+5. Set up regular backups
+6. Enable SQL logging
+7. Configure firewall
+8. Update all dependencies
+9. Test all functions
+10. Create admin account
+
+SUPPORT
+=======
+For issues, check these files:
+- README.md - Full documentation
+- SETUP.html - Detailed setup guide
+- database.sql - Database schema
+- config/config.php - Configuration
+
+Happy using Attendance Management System!
